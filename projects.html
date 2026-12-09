@@ -25,86 +25,110 @@
 
 <section class="page-header">
     <p class="small-title">PROJECTS</p>
-    <h1>Selected Research Contributions</h1>
+    <h1>What I Have Built</h1>
     <p>
-        Published work, papers under review, and research in progress.
+        What each piece of research does and what it achieved, followed by my software.
+        Full citations are on the <a href="publications.html" style="color:inherit;">Publications</a> page.
     </p>
 </section>
 
 <section id="projects-list">
     <div class="container">
+        <h2>Research</h2>
         <div class="card-grid">
+
+            <div class="card">
+                <span class="status">Under Review &middot; IEEE Transactions on Smart Grid</span>
+                <h3>Provably Descending Block-Wise Direct Search (TFO)</h3>
+                <p>
+                    A derivative-free optimizer that never increases cost between iterations, built for a
+                    384-variable droop-based economic dispatch with demand response solved through embedded
+                    AC load flow. Compared with L-SHADE, CMA-ES, DE, PSO, GWO, Solis-Wets, (1+1)-ES and SQP
+                    over 30 runs with equal budgets and shared starting points.
+                </p>
+                <p class="meta">69-bus microgrid: feasible in all 30 runs and better than every baseline in
+                    all 30 paired runs; median cost 29% below L-SHADE (Holm-corrected p = 2.9&times;10<sup>-7</sup>).
+                    33-bus microgrid: median 16% below L-SHADE.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Under Review &middot; IEEE Transactions on Smart Grid</span>
+                <h3>Physically Anonymous Electricity</h3>
+                <p>
+                    Privacy-preserving metering: consumption is authorized and metered locally and reported to
+                    the utility only as a group aggregate. Meters use blind-signature prepaid authorization, and
+                    mixing gateways are a firmware upgrade to existing data concentrators.
+                </p>
+                <p class="meta">33-bus feeder, 300 real household profiles: zero voltage violations and 0.4%
+                    losses, identical to direct metering. Re-identification by the strongest adversaries
+                    falls from 10% to 4% with calibrated noise, while billing stays exact.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Minor Revision Submitted &middot; Journal of Energy Storage</span>
+                <h3>Decentralized Dispatch of Mobile Energy Storage</h3>
+                <p>
+                    Closed-form locational pricing for EV charging across coupled traffic and power networks.
+                    Needs only one AC power flow per coordination step and no iterative solver, with a
+                    convergence proof.
+                </p>
+                <p class="meta">Sioux Falls traffic network with IEEE 33-bus feeder: recovered 44.7% of the
+                    EV-induced voltage drop and cut active power losses by 24.2%; converges in 4 to 92 iterations.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Published &middot; SEGAN (Elsevier), 2026</span>
+                <h3>Blockchain-Enabled Peer-to-Peer Energy Market</h3>
+                <p>
+                    End-to-end local energy market on Ethereum smart contracts, with battery-storage
+                    scheduling, utility fallback and grid-load analysis.
+                </p>
+                <p class="meta">20 prosumers and 80 consumers over 24 hours with real solar and demand data:
+                    grid energy import down 36.56%, consumer cost down 10.85%, prosumer revenue up 58.0%.</p>
+            </div>
 
             <div class="card">
                 <span class="status">Published &middot; International Journal of Ambient Energy, 2024</span>
                 <h3>Droop-Based Economic Dispatch for Islanded Microgrids</h3>
                 <p>
-                    Analytical dispatch method coupling droop control with economic dispatch for
-                    autonomous microgrid operation under renewable generation and demand response.
+                    Analytical dispatch that couples droop control with economic dispatch, so the optimal
+                    schedule can be loaded straight into existing inverter controllers.
                 </p>
-                <p class="meta">Validated on a modified 33-bus islanded microgrid over a 24-hour horizon:
-                    equal incremental cost in 23 of 24 hours, with 190.89 kWh of demand curtailment under
-                    an $868.80 daily incentive budget.</p>
+                <p class="meta">Modified 33-bus islanded microgrid over 24 hours: equal incremental cost in
+                    23 of 24 hours, with 190.89 kWh of demand curtailment under an $868.80 daily incentive budget.</p>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:3rem;">Software</h2>
+        <div class="card-grid">
+
+            <div class="card">
+                <span class="status">Open Source &middot; Python &middot; Zenodo DOI</span>
+                <h3>Optimization-Lab</h3>
+                <p>
+                    12 optimizers and 12 benchmark functions behind one interface. One <code>compare()</code> call
+                    runs fair, equal-budget trials and reports ranks, Holm-corrected Wilcoxon tests and convergence plots.
+                </p>
+                <p class="meta"><a href="https://github.com/inventornext/Optimization-Lab" target="_blank" rel="noopener" style="color:inherit;">GitHub</a>
+                    &middot; <a href="https://doi.org/10.5281/zenodo.24961874" target="_blank" rel="noopener" style="color:inherit;">DOI 10.5281/zenodo.24961874</a></p>
             </div>
 
             <div class="card">
-                <span class="status">Published &middot; Sustainable Energy, Grids and Networks (Elsevier), 2026</span>
-                <h3>Blockchain-Enabled Peer-to-Peer Energy Market</h3>
+                <span class="status">Android &middot; Kotlin</span>
+                <h3>Under Review</h3>
                 <p>
-                    End-to-end decentralized electricity trading platform on Ethereum, with smart-contract
-                    settlement, automated battery-storage scheduling, and utility fallback, validated
-                    for grid impact on IEEE benchmark distribution systems.
-                </p>
-                <p class="meta">Simulated a 100-node community (20 prosumers, 80 consumers): up
-                    to 10.85% consumer cost savings and a ~40% cut in evening peak demand vs.
-                    a centralized tariff baseline, with on-chain settlement in ~1.2s per trade
-                    across 2,100+ trades.</p>
-            </div>
-
-            <div class="card">
-                <span class="status">Journal Revision &middot; Journal of Energy Storage (Elsevier)</span>
-                <h3>Closed-Form Locational Pricing for Mobile Energy Storage</h3>
-                <p>
-                    Analytical dispatch framework coordinating mobile storage across coupled
-                    transportation and power networks, relevant to EV-fleet-as-storage and
-                    grid-support use cases. The closed-form rule needs only one AC power-flow
-                    evaluation per coordination step, eliminating iterative station-level optimization.
-                </p>
-                <p class="meta">On the coupled Sioux Falls/33-bus testbed, recovered 44.7%
-                    of EV-induced voltage drop and cut active power losses by 24.2%; converges
-                    in 4-92 iterations.</p>
-            </div>
-
-            <div class="card">
-                <span class="status">Under Review &middot; Computers and Electrical Engineering (Elsevier)</span>
-                <h3>Tiger Footprint Optimization</h3>
-                <p>
-                    A new population-based metaheuristic for constrained, non-convex engineering
-                    optimization, the class of problem behind dispatch, siting, and sizing,
-                    using adaptive probe placement and adaptive step scaling. Four convergence
-                    theorems proved.
-                </p>
-                <p class="meta">Benchmarked against PSO, DE, and GWO on twelve standard functions
-                    in 10D/30D; avoided PSO's scaling collapse (1.42 → 26,100 for PSO vs.
-                    0.65 → 14.0 for TFO), and validated on a six-unit economic dispatch
-                    benchmark reaching a feasible $15,276/h solution.</p>
-            </div>
-
-            <div class="card">
-                <span class="status">In Preparation</span>
-                <h3>CF-ET: AI for Grid Decision Support</h3>
-                <p>
-                    A deep learning approach to counterfactual grid decision support, built as a
-                    full PyTorch implementation with a demo interface. More details once it's further along.
+                    App for researchers to track journal submissions, revision deadlines and reviewer comments,
+                    with all data kept on the phone.
                 </p>
             </div>
 
             <div class="card">
-                <span class="status">Under Review &middot; IEEE Transactions on Smart Grid</span>
-                <h3>PAE: Privacy-Preserving Smart Grid Architecture</h3>
+                <span class="status">Android &middot; On-device AI</span>
+                <h3>Gyaan</h3>
                 <p>
-                    An architecture for protecting household-level privacy in smart meter data
-                    collection, grounded in India's smart-metering rollout context.
+                    Offline AI assistant that runs a Gemma language model on the phone, with a hands-free
+                    voice call mode.
                 </p>
             </div>
 
