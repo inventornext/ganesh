@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Ganesh Kumar Pandey</title>
+    <meta name="description" content="Research projects by Ganesh Kumar Pandey | optimization, decentralized energy markets, and grid AI.">
+    <link rel="icon" href="/favicon.svg">
+</head>
+<body>
+
+<nav>
+    <div class="logo">GP</div>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+    <label for="nav-toggle" class="nav-toggle-label">&#9776;</label>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="page-header">
+    <p class="small-title">PROJECTS</p>
+    <h1>What I Have Built</h1>
+    <p>
+        What each piece of research does and what it achieved, followed by my software.
+        Full citations are on the <a href="publications.html" style="color:inherit;">Publications</a> page.
+    </p>
+</section>
+
+<section id="projects-list">
+    <div class="container">
+        <h2>Research</h2>
+        <div class="card-grid">
+
+            <div class="card">
+                <span class="status">Under Review &middot; IEEE Transactions on Smart Grid</span>
+                <h3>Provably Descending Block-Wise Direct Search</h3>
+                <p>
+                    A derivative-free optimizer that never increases cost between iterations, built for a
+                    384-variable droop-based economic dispatch with demand response solved through embedded
+                    AC load flow. Compared with L-SHADE, CMA-ES, DE, PSO, GWO, Solis-Wets, (1+1)-ES and SQP
+                    over 30 runs with equal budgets and shared starting points.
+                </p>
+                <p class="meta">69-bus microgrid: feasible in all 30 runs and better than every baseline in
+                    all 30 paired runs; median cost 29% below L-SHADE (Holm-corrected p = 2.9&times;10<sup>-7</sup>).
+                    33-bus microgrid: median 16% below L-SHADE.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Under Review &middot; IEEE Transactions on Smart Grid</span>
+                <h3>Privacy-Preserving Smart Metering</h3>
+                <p>
+                    Protecting household privacy in smart meter data. Details after publication.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="status">Published &middot; Journal of Energy Storage, 2026</span>
+                <h3>Decentralized Dispatch of Mobile Energy Storage</h3>
+                <p>
+                    Closed-form locational pricing for EV charging across coupled traffic and power networks.
+                    Needs only one AC power flow per coordination step and no iterative solver, with a
+                    convergence proof.
+                </p>
+                <p class="meta">Sioux Falls traffic network with 33-bus feeder at high EV penetration: 53% less
+                    undervoltage and 21.6% lower losses while serving 98.3% of demand; outperforms uniform,
+                    one-shot locational and capped DLMP pricing.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Published &middot; SEGAN (Elsevier), 2026</span>
+                <h3>Blockchain-Enabled Peer-to-Peer Energy Market</h3>
+                <p>
+                    End-to-end local energy market on Ethereum smart contracts, with battery-storage
+                    scheduling, utility fallback and grid-load analysis.
+                </p>
+                <p class="meta">20 prosumers and 80 consumers over 24 hours with real solar and demand data:
+                    grid energy import down 36.56%, consumer cost down 10.85%, prosumer revenue up 58.0%.</p>
+            </div>
+
+            <div class="card">
+                <span class="status">Published &middot; International Journal of Ambient Energy, 2024</span>
+                <h3>Droop-Based Economic Dispatch for Islanded Microgrids</h3>
+                <p>
+                    Analytical dispatch that couples droop control with economic dispatch, so the optimal
+                    schedule can be loaded straight into existing inverter controllers.
+                </p>
+                <p class="meta">Modified 33-bus islanded microgrid over 24 hours: equal incremental cost in
+                    23 of 24 hours, with 190.89 kWh of demand curtailment under an $868.80 daily incentive budget.</p>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:3rem;">Software</h2>
+        <div class="card-grid">
+
+            <div class="card">
+                <span class="status">Open Source &middot; Python &middot; Zenodo DOI</span>
+                <h3>Optimization-Lab</h3>
+                <p>
+                    12 optimizers and 12 benchmark functions behind one interface. One <code>compare()</code> call
+                    runs fair, equal-budget trials and reports ranks, Holm-corrected Wilcoxon tests and convergence plots.
+                </p>
+                <p class="meta"><a href="https://github.com/inventornext/Optimization-Lab" target="_blank" rel="noopener" style="color:inherit;">GitHub</a>
+                    &middot; <a href="https://doi.org/10.5281/zenodo.24961874" target="_blank" rel="noopener" style="color:inherit;">DOI 10.5281/zenodo.24961874</a></p>
+            </div>
+
+            <div class="card">
+                <span class="status">Android &middot; Kotlin</span>
+                <h3>Under Review</h3>
+                <p>
+                    App for researchers to track journal submissions, revision deadlines and reviewer comments,
+                    with all data kept on the phone.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="status">Android &middot; On-device AI</span>
+                <h3>Gyaan</h3>
+                <p>
+                    Offline AI assistant that runs a Gemma language model on the phone, with a hands-free
+                    voice call mode.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Ganesh Kumar Pandey &middot; IIT Kharagpur</p>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
